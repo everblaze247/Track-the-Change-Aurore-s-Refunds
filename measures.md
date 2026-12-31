@@ -14,3 +14,5 @@ Three dates, three periods. Each KPI is counted on the date that makes it fair. 
 A return belongs to the period it was requested in. A contact belongs to the period it was made in. The pilot periods are 2 March to 30 June 2025 and 2 March to 30 June 2026: the same months a year apart. Everything else is "outside".
 
 Where-is-my-refund contacts only, the reason that the refund wait causes.
+
+Add a month column for each of the three dates too (2025-01, 2025-02, …): the trend lines of the next step will need them.
