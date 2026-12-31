@@ -46,3 +46,35 @@ Set refund_days to Decimal number. Name the query Returns.
 Load the contacts file the same way, filter reason to where_is_my_refund, add contact_period and contact_month from created_at, name it Contacts.
 
 Last, a small table for the warehouse names: Home, Enter data, two columns id and name, two rows (13, Lyon warehouse) and (14, Lille warehouse). Name it Warehouses. 
+
+
+## Checks for expected values
+
+bout five checks for expected values are conducted on the dataset and the steps followed for each check is outlined below:
+
+1. How many rows did the duplicate rule remove?
+Expected: 60, from 7,879 rows to 7,819.
+
+Check for step 1: Before I remove anything, I counted the rows and the distinct order_id values: the gap is the number of copies. After the rule, both counts must be equal.
+
+2. How many post returns are left?
+Expected: 5,471 rows, Lyon and Lille together.
+
+3. 3. How many post refunds, every spelling counted?
+Expected: 5,022. On the whole file, before any rule, status = "refunded" alone finds 7,104 rows; the five spellings on the deduplicated file find 7,370. Note the gap: it is the same problem as in my baseline, and the same rule fixes it.
+
+Check for step 3: I Counted the rows by status_clean: there should be four values left: refunded, in_progress, cancelled and refused. If I see refund_done or a capitalised Refunded, the field is not reading the lower-cased status.
+
+
+4. Is the refund time in days with decimals?
+Expected: return 51054 (the first row of the file) took 7.13 days from parcel to refund.
+
+Check for step 4: If I see 7, my tool counted day boundaries. DATEDIFF in days does that in most tools; seconds divided by 86,400 does not.
+
+5. Do the periods hold the right rows?
+Expected, post refunds by refund_period: 949 in 2025, 963 in 2026. Post returns by return_period: 1,009 in 2025, 1,078 in 2026. Where-is-my-refund contacts by contact_period: 1,001 in 2025, 921 in 2026. And 6,873 where-is-my-refund contacts in total: 2,543 for Lyon, 4,330 for Lille.
+
+Check for step 5: A small table with the period as rows and a count of rows is enough. If 2025 holds about four months of rows and "outside" holds the rest, the dates are right. A period that is empty usually means the timestamps were read as text: check the column type.
+
+
+
