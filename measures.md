@@ -16,3 +16,33 @@ A return belongs to the period it was requested in. A contact belongs to the per
 Where-is-my-refund contacts only, the reason that the refund wait causes.
 
 Add a month column for each of the three dates too (2025-01, 2025-02, …): the trend lines of the next step will need them.
+
+
+## Applied Steps
+
+Getting the files ready using Power BI, my selected tool for building a Dashboard for Aurore's Refunds.
+
+The following applied steps are followed in order as shown below:
+
+Home, Get data, Text/CSV, the returns file, then Transform data to open Power Query. Check the column types first: the three timestamps as Date/Time, id, order_id and site_id as whole numbers, refund_amount as a decimal number.
+
+Select order_id, Home, Remove Rows, Remove Duplicates.
+
+Filter channel to post.
+
+Add Column, Custom Column, one per new column:
+status_clean   = if List.Contains({"refunded", "refund_done", "refund done"}, Text.Lower([status])) then "refunded" else Text.Lower([status])
+refund_days    = if [refunded_at] = null or [received_at] = null then null else Duration.TotalDays([refunded_at] - [received_at])
+refund_period  = if [received_at] = null then "outside"
+                 else if [received_at] >= #datetime(2025, 3, 2, 0, 0, 0) and [received_at] < #datetime(2025, 7, 1, 0, 0, 0) then "2025"
+                 else if [received_at] >= #datetime(2026, 3, 2, 0, 0, 0) and [received_at] < #datetime(2026, 7, 1, 0, 0, 0) then "2026"
+                 else "outside"
+return_period  = the same on [requested_at]
+refund_month   = if [received_at] = null then null else DateTime.ToText([received_at], "yyyy-MM")
+return_month   = DateTime.ToText([requested_at], "yyyy-MM")
+
+Set refund_days to Decimal number. Name the query Returns.
+
+Load the contacts file the same way, filter reason to where_is_my_refund, add contact_period and contact_month from created_at, name it Contacts.
+
+Last, a small table for the warehouse names: Home, Enter data, two columns id and name, two rows (13, Lyon warehouse) and (14, Lille warehouse). Name it Warehouses. 
