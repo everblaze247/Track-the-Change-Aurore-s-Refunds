@@ -11,7 +11,24 @@ The screenshot of the tracker and the link or the file is given below:
 <img width="2916" height="1655" alt="lyon_refund_pilot_dashboard" src="https://github.com/user-attachments/assets/342e5ba6-f090-466b-8b13-3361e52660f8" />
 
 
-<img width="2916" height="1655" alt="lyon_refund_pilot_dashboard" src="https://github.com/user-attachments/assets/556aa389-18ac-4bcb-bab4-0e3d16c62f52" />
+## KPIs: the four KPIs, leading or lagging, with their one-sentence definitions.
+
+Leading and lagging KPIs
+Some numbers move the week a change starts. Others move months later.
+
+Leading KPIs react fast and sit close to the change itself: how long a step takes, how often a deadline is missed. They tell you early whether the mechanism works.
+
+Lagging KPIs are what the business actually cares about, and they arrive late: customers who come back, revenue, costs. They tell you whether the mechanism was worth it.
+
+A tracker needs both, labelled as such. A sponsor who sees only lagging KPIs waits half a year to learn the change never ran properly. A sponsor who sees only leading KPIs learns that a step got faster, and never.
+
+The four KPIs, their corresponding measures and equivalent units are given below:
+
+Measure	                         KPI	                     Unit
+DiD Median	                Median refund days (DiD)	              Days
+DiD P90	                P90 refund days (DiD)	              Days
+DiD Breach	                Breach rate (DiD)	                     Percentage points
+DiD Contacts	               Contacts per 100 returns (DiD)	       Points
 
 
 
@@ -60,6 +77,23 @@ My recommendation for Lille, and when, with the condition that would make me sto
 Three to five KPIs for the monthly page, each with a threshold and the date by which you would expect to see it.
 
 At least one leading and one lagging. The lagging KPI that matters most to the case, repeat purchase within 90 days of a refund, is not in this extract: say which data would measure it, and the first month a full reading is possible for the refunds paid since March.
+
+
+
+## Decisions: the duplicate rule, the status rule, the three dates and why, the percentile method of your tool, the objection you found strongest.
+
+I made five important analytical decisions.
+
+First, I deduplicated the returns dataset using order_id, retaining the first record because the 60 duplicate pairs were identical across their business and performance fields.
+
+Second, I standardized the status values and included only completed refunds, covering the different spellings of refunded and refund_done. Cancelled, refused and in-progress records were excluded.
+
+Third, I used received_at as the starting point for refund processing time and refunded_at as the completion point. I used requested_at for return-volume measurement and created_at for customer contacts. I compared 2 March to 30 June 2025 against the same dates in 2026, because 2 March 2026 was the pilot start date.
+
+Fourth, I calculated P90 using linear interpolation, consistently across both warehouses and periods.
+
+Finally, my strongest analytical limitation was that customer contacts could not be linked directly to individual returns. I treated contacts per 100 returns as an operational proxy, not definitive proof that the pilot reduced contacts for the same return cohort.
+
 
 
 
