@@ -80,7 +80,7 @@ At least one leading and one lagging. The lagging KPI that matters most to the c
 
 
 
-## Decisions: the duplicate rule, the status rule, the three dates and why, the percentile method of your tool, the objection you found strongest.
+## Decisions: 
 
 I made five important analytical decisions.
 
