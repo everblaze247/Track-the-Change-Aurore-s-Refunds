@@ -1,2 +1,49 @@
 # Track-the-Change-Aurore-s-Refunds
 Build the one-page tracker that tells a sponsor whether a change worked: clean the extract, write measures that match the reference values, compare the pilot warehouse with the other one a year apart, and say what to do next.
+
+
+## Pilot Reading
+
+The ask
+Camille has the dashboard page. Now she wants my reading of it, as outlined in the README, under ## Pilot reading: did it work, how sure am I?, what should she do about Lille before the peak, and what should she watch afterwards. 
+
+She will forward it to David and to Laurent, so every sentence carries its number.
+
+My task
+Five parts, a few sentences each.
+
+1. Did it work?
+For each KPI: Lyon's change, Lille's change, the effect (the difference in differences), and one sentence a sponsor can read. I will say which KPIs moved and which did not.
+
+2. How sure am I?
+I will go through the three checks of the lesson, with the numbers my tracker shows:
+
+Did the two warehouses move together before the pilot? I will look at the months of 2025 and January and February 2026 on my two lines.
+
+Are the numbers large enough? For each KPI, how many cases sit behind it. The breach rate in particular: I will count the breaches behind each percentage before I write about them. Expected: Lyon 6 breaches in 2025 and 3 in 2026, Lille 10 in both.
+
+Has the change met its hardest month? The pilot ran from March to June. I will Look at what my monthly line shows for January and August, and at the breach rate in those months.
+
+And one question the data cannot answer for me: what else changed in Lyon in the spring of 2026? I will write down who I would ask.
+
+
+Hint
+The refunds over $500 are outside the pilot by design: David still reviews them on Thursdays. I will filter my tracker to Lyon, 2026, refunds over $500, and look at the count and the median. 
+
+Expected: 7 refunds, a median of 9.8 days. Few customers, but they are the ones Sarah will hear from, so the reading should say it before she does. 
+
+For the season, the deadline problem of your baseline lives in the peaks: in January 2026, before the pilot, 17.2% of Lyon's refunds and 31.0% of Lille's broke the 14-day rule.
+
+3. Back to your business case
+
+My case assumed how much a faster refund would cut the where-is-my-refund contacts, and that assumption carried the NPV. The pilot measures it: Lyon's contacts per 100 returns went from 90.5 to 52.0 (-42.5%), Lille's from 105.4 to 109.8 (+4.2%). 
+
+I will compare with the share I assumed and with my break-even. Does the case get stronger, weaker, or stay where it was? If I did not build the case, use the reference: daily approval broke even over three years at 36.6% fewer contacts, with no effect on repeat purchases counted.
+
+5. What should Camille do?
+My recommendation for Lille, and when, with the condition that would make me stop or change it. A recommendation that depends on the peak should say what would be watched in the peak, and by whom.
+
+6. What to watch, from now on
+Three to five KPIs for the monthly page, each with a threshold and the date by which you would expect to see it.
+
+At least one leading and one lagging. The lagging KPI that matters most to the case, repeat purchase within 90 days of a refund, is not in this extract: say which data would measure it, and the first month a full reading is possible for the refunds paid since March.
