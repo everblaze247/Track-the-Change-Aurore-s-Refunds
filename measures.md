@@ -77,4 +77,24 @@ Expected, post refunds by refund_period: 949 in 2025, 963 in 2026. Post returns 
 Check for step 5: A small table with the period as rows and a count of rows is enough. If 2025 holds about four months of rows and "outside" holds the rest, the dates are right. A period that is empty usually means the timestamps were read as text: check the column type.
 
 
+## The KPIs
+
+Four KPIs, the ones my business case said to watch, plus the counts behind them. Each has a one-sentence definition and they are given in the table below:
+
+KPI	                              Kind	                           Definition
+Median refund days	             leading	                   the median of refund_days over post refunds whose parcel arrived in the period
+P90 refund days	                 leading	                   the 90th percentile of the same values
+Breach rate	                     leading	                   the share of those refunds paid more than 14 days after the parcel arrived (the company's rule)
+Contacts per 100 returns	       lagging	                   where-is-my-refund contacts made in the period, per 100 post returns requested in the period
+
+
+Note the following definitions
+
+counts: refunds (post refunds, parcel arrived in the period), post returns (requested in the period, any status), refund contacts (made in the period).
+
+Contacts per 100 returns, not contacts per day: Lyon handled more returns in 2026 than in 2025. A count that grows with the volume would hide an improvement, or invent one.
+
+
+
+
 
