@@ -160,6 +160,8 @@ P90 refund days	                   -2.3 days (-2.27 interpolated)
 Breach rate	                       -0.8 points
 Contacts per 100 returns	         -42.9
 
+A negative result means Lyon's median refund time improved more (or worsened less) than Lille's, assuming lower refund days are better.
+
 Hint: When a value is off, the size of the gap points to the rule. Refunds 9 to 19 short in every cell: only one spelling of refunded is counted. Post returns 2 to 8 too many: the duplicates are still there. 
 
 A median that is a whole number, or off by about half a day: the refund time is in whole days. Contacts per 100 far too high in every cell: the contacts are not filtered on the reason. Everything shifted by a few rows at the edges: a period built on the wrong date.
