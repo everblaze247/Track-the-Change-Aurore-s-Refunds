@@ -47,3 +47,45 @@ My recommendation for Lille, and when, with the condition that would make me sto
 Three to five KPIs for the monthly page, each with a threshold and the date by which you would expect to see it.
 
 At least one leading and one lagging. The lagging KPI that matters most to the case, repeat purchase within 90 days of a refund, is not in this extract: say which data would measure it, and the first month a full reading is possible for the refunds paid since March.
+
+
+
+## Interview script
+
+**What decision was this work for, and who had to make it?**
+
+The sponsor, the decision on the table and why it mattered now: "the operations director had to choose how to fix refunds before the peak season, with a budget the CFO would sign".
+
+
+**Who did you talk to, what data did you use, and where did they disagree?**
+
+The stakeholders in one line each, the tables or files I used, and the one place where a person and the data, or two people, said different things.
+
+
+**How did you go about it, and why that way?**
+
+The order I worked in (measure, interview, map, cost) and the choice behind it: why interviews before a workshop, why this process boundary, why these options and not others.
+
+
+**What did you recommend? Give the number it rests on.**
+
+One line a sponsor remembers: "fast-track refunds under 200 dollars: median refund time from 19 days to 6, payback in 7 months".
+
+
+**How do you know it is right?**
+
+What I checked, not what I believe: a claim tested against the data, a requirement traced to its source, an acceptance criterion someone can test, the pessimistic scenario that still pays back.
+
+
+**What would make your recommendation wrong, and how would you find out?**
+
+The assumption that carries the most weight, and the KPI or the date at which I would know: "if fewer than 60% of returns qualify for the fast track, the payback doubles; the dashboard shows it in the first month".
+
+
+**What did you hand to an AI assistant, and what did you check yourself?**
+
+What I delegated (a first draft of the stories, the BPMN from your notes, a sensitivity table) and the part I verified or decided on my own: the source of each requirement, the numbers, the recommendation. Both halves matter.
+
+
+
+
