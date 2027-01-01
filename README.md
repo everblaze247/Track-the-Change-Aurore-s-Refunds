@@ -1,5 +1,18 @@
 # Track-the-Change-Aurore-s-Refunds
-Build the one-page tracker that tells a sponsor whether a change worked: clean the extract, write measures that match the reference values, compare the pilot warehouse with the other one a year apart, and say what to do next.
+
+Title: Build a one-page tracker that tells a sponsor whether a change worked: clean the extract, write measures that match the reference values, compare the pilot warehouse with the other one a year apart, and say what to do next.
+       Explore the effect on the median refund time and on contacts per 100 returns.
+
+
+ ## The Tracker
+
+The screenshot of the tracker and the link or the file is given below:
+
+<img width="2916" height="1655" alt="lyon_refund_pilot_dashboard" src="https://github.com/user-attachments/assets/342e5ba6-f090-466b-8b13-3361e52660f8" />
+
+
+<img width="2916" height="1655" alt="lyon_refund_pilot_dashboard" src="https://github.com/user-attachments/assets/556aa389-18ac-4bcb-bab4-0e3d16c62f52" />
+
 
 
 ## Pilot Reading
