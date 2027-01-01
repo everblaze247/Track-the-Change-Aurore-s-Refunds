@@ -95,6 +95,75 @@ counts: refunds (post refunds, parcel arrived in the period), post returns (requ
 Contacts per 100 returns, not contacts per day: Lyon handled more returns in 2026 than in 2025. A count that grows with the volume would hide an improvement, or invent one.
 
 
+## The Written Measures
+
+The measures were written using Power BI, my selected tool for building a Dashboard for Aurore's Refunds.
+
+The following written measures are followed in order as shown below:
+
+Model view first. Relate Warehouses[id] to Returns[site_id] and to Contacts[warehouse_id], one-to-many, single direction. Then Modeling, New table, for the two periods, with no relationship:
+
+Period = DATATABLE("Period", STRING, {{"2025"}, {"2026"}})
+
+The base measures (the trend lines of step 04 use them as they are):
+
+Refunds = CALCULATE(COUNTROWS(Returns), Returns[status_clean] = "refunded")
+Median days = CALCULATE(MEDIAN(Returns[refund_days]), Returns[status_clean] = "refunded")
+P90 days = CALCULATE(PERCENTILE.INC(Returns[refund_days], 0.9), Returns[status_clean] = "refunded")
+Breach rate = DIVIDE(CALCULATE([Refunds], Returns[refund_days] > 14), [Refunds])
+Post returns = COUNTROWS(Returns)
+Refund contacts = COUNTROWS(Contacts)
+Contacts per 100 = DIVIDE([Refund contacts], [Post returns]) * 100
+
+The pilot measures: each one applies the period the reader picks to the date that fits its KPI. TREATAS makes the Period table filter a column it has no relationship with.
+
+Pilot refunds = CALCULATE([Refunds], TREATAS(VALUES(Period[Period]), Returns[refund_period]))
+Pilot median days = CALCULATE([Median days], TREATAS(VALUES(Period[Period]), Returns[refund_period]))
+Pilot P90 days = CALCULATE([P90 days], TREATAS(VALUES(Period[Period]), Returns[refund_period]))
+Pilot breach rate = CALCULATE([Breach rate], TREATAS(VALUES(Period[Period]), Returns[refund_period]))
+Pilot post returns = CALCULATE([Post returns], TREATAS(VALUES(Period[Period]), Returns[return_period]))
+Pilot refund contacts = CALCULATE([Refund contacts], TREATAS(VALUES(Period[Period]), Contacts[contact_period]))
+Pilot contacts per 100 = DIVIDE([Pilot refund contacts], [Pilot post returns]) * 100
+
+And the difference in differences, one per KPI (the same shape for the other three):
+
+DiD median days =
+VAR LyonChange =
+    CALCULATE([Pilot median days], Period[Period] = "2026", Warehouses[id] = 13)
+        - CALCULATE([Pilot median days], Period[Period] = "2025", Warehouses[id] = 13)
+VAR LilleChange =
+    CALCULATE([Pilot median days], Period[Period] = "2026", Warehouses[id] = 14)
+        - CALCULATE([Pilot median days], Period[Period] = "2025", Warehouses[id] = 14)
+RETURN LyonChange - LilleChange
+
+I will check them in a Matrix: Warehouses[name] in rows, Period[Period] in columns, the pilot measures in values. MEDIAN and PERCENTILE.INC interpolate: I will then compare with the interpolated column below.
+
+
+## The Reference Values
+
+Same months a year apart were chosen: 2 March to 30 June 2025 against 2 March to 30 June 2026. 
+
+Counts and rates must match exactly. For the median and the 90th percentile, my tool interpolates (the value in brackets) where the path's SQL takes the middle value by rank (the first value): accept a value within 0.1 day of either.
+
+Warehouse	  Period	 Refunds	 Median days	P90 days	   Breach rate	Post returns	Refund contacts	Contacts per 100 returns
+Lyon	       2025	    398	      4.9 (4.93)	7.2 (7.16)	  1.5%	          419	           379	             90.5
+Lille	       2025	    551	      5.1 (5.10)	7.2 (7.16)	  1.8%	          590	           622	             105.4
+Lyon	       2026	    415	      2.1 (2.11)	4.9 (4.89)	  0.7%	          454	           236	             52.0
+Lille	       2026	    548	      5.1 (5.12)	7.2 (7.16)	  1.8%	          624	           685	             109.8
+
+
+And the differences in differences, (Lyon 2026 - Lyon 2025) - (Lille 2026 - Lille 2025):
+
+KPI	                               Difference in differences
+Median refund days	               -2.8 days (-2.84 interpolated)
+P90 refund days	                   -2.3 days (-2.27 interpolated)
+Breach rate	                       -0.8 points
+Contacts per 100 returns	         -42.9
+
+Hint: When a value is off, the size of the gap points to the rule. Refunds 9 to 19 short in every cell: only one spelling of refunded is counted. Post returns 2 to 8 too many: the duplicates are still there. 
+
+A median that is a whole number, or off by about half a day: the refund time is in whole days. Contacts per 100 far too high in every cell: the contacts are not filtered on the reason. Everything shifted by a few rows at the edges: a period built on the wrong date.
+
 
 
 
